@@ -83,10 +83,17 @@ class Debya(DataEngineer, MLEngineer):
 ## 💼 Experience
 
 **Data & AI Intern** — Levon Studio | Casablanca, Morocco | **Feb 2025 – Jul 2025**
-- Designed and deployed a **content-based recommendation engine** for a language-learning flashcard app, fully serverless on **GCP**: a nightly Cloud Function finds active users in **BigQuery**, encodes profiles and content with **SBERT embeddings**, ranks content by cosine similarity and writes personalized recommendations to **Firestore**, with a fallback for new users (cold start).
-- Built a modular **Text-to-Speech pipeline** (Coqui XTTS v2) generating pronunciation audio in **7 languages**, in batch mode for existing cards and in real time via **Pub/Sub** for new ones.
-- Solved production issues such as memory timeouts (model packaging, lazy loading, batched inference).
-- Worked in **Scrum** with daily stand-ups.
+
+**Recommendation system and event-driven pipelines for Leyra, a multilingual flashcard-based learning app**: designed and built a content-based recommendation engine and an event-driven TTS pipeline, deployed on a serverless **Google Cloud Platform** architecture.
+
+- **Recommendation engine:** daily scheduled **Cloud Function** that finds users active in the past 24 hours in **BigQuery**, reads their language preferences and learning history from **Firestore**, encodes user profiles and content with **Sentence-BERT (SBERT)**, and ranks topics and learnlists by cosine similarity. The top results are saved to each user's `home_content` in Firestore for the mobile app to display.
+- **Cold start:** random fallback recommendations so that new users never see an empty home screen; started work on a popularity-based strategy to replace it.
+- **Text-to-Speech pipeline:** modular pipeline (**Coqui XTTS v2**) with a batch mode for existing flashcards and a real-time **Pub/Sub** flow for new ones, generating audio for **~95% of existing flashcards across 7 languages**, with new cards processed in **1-3 minutes on average**.
+- **Performance:** solved Cloud Function timeouts on large learnlists by distributing the work through Pub/Sub instead of a single HTTP-triggered function, with worker-level batching, lazy model loading and 8 GiB of memory for CPU inference.
+- **Provider-agnostic design:** TTS wrapper built so that ElevenLabs or Amazon Polly can be swapped in without changing the surrounding pipeline.
+- **Security and access:** resolved IAM permission issues across BigQuery, Firestore, Pub/Sub and Cloud Functions with dedicated service accounts and precise roles (`pubsub.editor`, `datastore.user`, `cloudfunctions.invoker`).
+- **Teamwork:** worked in **Scrum** with daily stand-ups.
+- **Stack:** Python, Google Cloud Functions, Cloud Scheduler, BigQuery, Firestore, Cloud Storage, Pub/Sub, SBERT, Coqui TTS
 
 **Data Engineering Intern** — Banque Nationale de Mauritanie (BNM) | Nouakchott, Mauritania | **Jul 2024 – Sep 2024**
 
