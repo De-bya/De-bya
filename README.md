@@ -89,11 +89,16 @@ class Debya(DataEngineer, MLEngineer):
 - Worked in **Scrum** with daily stand-ups.
 
 **Data Engineering Intern** — Banque Nationale de Mauritanie (BNM) | Nouakchott, Mauritania | **Jul 2024 – Sep 2024**
-- Designed a self-hosted **banking data warehouse**: incremental replication with **Airbyte** from the core banking system (**SQL Server**) and the mobile app (**MySQL**) into **PostgreSQL**, using read-only accounts.
-- Modeled the data with **dbt** in layers (staging, SCD2 snapshot, **star schema** with 6 dimensions and 4 fact tables), cleaning messy front-office data and deduplicating customers.
-- Built business marts for **credit risk** (days past due, NPL, PAR30/90, provisions), **branch performance** against targets and **digital adoption**.
-- Added **49 data quality tests**, including reconciliation against source systems on 2.1M transactions; role-based access with personal data isolated in a restricted schema.
-- Orchestrated the nightly pipeline with **Airflow** and built **3 Metabase dashboards** (Risk, Finance, Digital), all created as code.
+
+**BNM Data Platform: banking data warehouse**: a self-hosted data platform for a fictional bank inspired by the Mauritanian market. It answers three business questions: loan portfolio risk, branch performance against targets, and digital adoption. Real banking data is confidential, so I simulated a realistic bank: **10,000 customers, 31 branches and 2.1M transactions**.
+
+- **Ingestion:** incremental replication with **Airbyte** from **SQL Server** (simulated core banking) and **MySQL** (simulated mobile app) into **PostgreSQL**, through read-only accounts.
+- **Modeling:** layered **dbt** project (staging, intermediate, SCD2 snapshot, **star schema** with 6 dimensions and 4 fact tables), including cleaning of inconsistent data entry and identification of duplicate customers by national ID number.
+- **Credit risk:** days past due, classification and provisions for each loan at every month-end, with business marts for **NPL and PAR30/90**, branch performance and digital adoption.
+- **Machine learning:** **LightGBM** model that flags loans at risk before the first missed payment (**ROC-AUC 0.90** on simulated data, time-based validation), with a cost-based decision rule, **SHAP** explanations and **MLflow** tracking.
+- **Data quality and security:** **52 automated tests**, including 3 reconciliations with the source systems; personal data isolated in a restricted schema with PostgreSQL roles.
+- **Orchestration and BI:** nightly **Airflow** pipeline, including loan scoring, and **3 Metabase dashboards** (Risk, Finance, Digital) created as code.
+- **Stack:** Python, SQL, SQL Server, MySQL, Airbyte, PostgreSQL, dbt, Airflow, LightGBM, SHAP, MLflow, Metabase, Docker
 
 **Data Science Intern** — ANSADE (Agence Nationale de la Statistique et de l'Analyse Démographique et Économique) | Nouakchott, Mauritania | **Jun 2022 – Jul 2022**
 - Analyzed Mauritania's **trade balance (2006–2021)** from quarterly export/import data in **Stata, R and Excel**.
